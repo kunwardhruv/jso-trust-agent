@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #050810;
+  --surface: #0a0f1e;
+  --surface2: #0f1828;
+  --border: #1a2640;
+  --accent: #00e5aa;
+  --blue: #4f8ef7;
+  --purple: #a78bfa;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --text: #e2e8f0;
+  --muted: #64748b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; }
+
+/* Fonts */
+.font-display { font-family: 'Syne', sans-serif; }
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+
+/* Animations */
+@keyframes slideUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn  { from { opacity:0; } to { opacity:1; } }
+@keyframes pulse   { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:.5;transform:scale(1.3);} }
+@keyframes spin    { to { transform: rotate(360deg); } }
+@keyframes flow    { 0%{stroke-dashoffset:100;} 100%{stroke-dashoffset:0;} }
+@keyframes glow    { 0%,100%{box-shadow:0 0 8px rgba(0,229,170,.2);} 50%{box-shadow:0 0 24px rgba(0,229,170,.5);} }
+@keyframes blink   { 0%,80%,100%{opacity:0;} 40%{opacity:1;} }
+@keyframes march   { to { stroke-dashoffset: -20; } }
+@keyframes ripple  { from{transform:scale(.8);opacity:.8;} to{transform:scale(2.2);opacity:0;} }
+
+.slide-up  { animation: slideUp .35s ease both; }
+.fade-in   { animation: fadeIn .4s ease both; }
+.spin      { animation: spin .8s linear infinite; }
+.pulse-dot { animation: pulse 2s infinite; }
+
+/* Grid bg */
+body::before {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image: linear-gradient(rgba(79,142,247,.03) 1px,transparent 1px),
+                    linear-gradient(90deg,rgba(79,142,247,.03) 1px,transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:var(--bg); }
+::-webkit-scrollbar-thumb { background:var(--border); border-radius:2px; }
+
+/* Step states */
+.step-idle    { border-color: var(--border); }
+.step-running { border-color: var(--blue); box-shadow: 0 0 16px rgba(79,142,247,.2); animation: glow 1.5s infinite; }
+.step-done    { border-color: var(--accent); }
+.step-error   { border-color: var(--danger); }
+
+/* Node in architecture */
+.arch-node {
+  transition: all .2s;
+}
+.arch-node:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.4);
+}
+
+/* Log line */
+.log-line { 
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  line-height: 1.8;
+  animation: fadeIn .2s ease;
+}
+
+/* Tab btn */
+.tab-btn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 7px 18px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: all .15s;
+}
+.tab-btn.active  { background: var(--accent); color: #050810; font-weight: 600; }
+.tab-btn.inactive{ background: transparent; color: var(--muted); }
+.tab-btn.inactive:hover { color: var(--text); background: var(--surface2); }
+
+/* Dashboard card */
+.dash-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.dash-card.updated {
+  border-color: var(--accent);
+  box-shadow: 0 0 20px rgba(0,229,170,.12);
+  animation: fadeIn .4s ease;
+}
+
+/* Trigger button */
+.trigger-btn {
+  background: linear-gradient(135deg, #00e5aa, #4f8ef7);
+  color: #050810;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: opacity .2s, transform .1s;
+}
+.trigger-btn:hover  { opacity: .9; transform: translateY(-1px); }
+.trigger-btn:active { transform: translateY(0); }
+.trigger-btn:disabled { background: var(--surface2); color: var(--muted); cursor: not-allowed; transform: none; }
+
+/* Score badge */
+.score-badge {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  border-radius: 8px;
+  padding: 4px 10px;
+}
