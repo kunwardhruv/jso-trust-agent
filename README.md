@@ -1,26 +1,11 @@
-# JSO Trust Agent — 100% FREE Stack
+# JSO Trust Agent — 
 ## AariyaTech Corp · Phase 2 Technical Assignment
 
 ---
 
-## 💸 Cost = ₹0/month — Saare Free Tools
 
-| Tool | Free Limit | Kya kaam karta hai |
-|------|-----------|---------------------|
-| **Gemini 1.5 Flash** | 1M tokens/day | AI brain — NLP analysis |
-| **Supabase** | 500MB forever | Database + Realtime |
-| **Vercel** | Hobby tier | Hosting + Serverless |
-| **Next.js** | Open source | Backend + Frontend |
-| **Google Cloud** | 2M calls/month | Scheduled batch jobs |
 
 ---
-
-## 🚀 5-Minute Deploy on Vercel
-
-### Step 1: Free API Key lo (Gemini)
-1. Jao: https://aistudio.google.com/app/apikey
-2. "Create API Key" click karo
-3. Key copy karo — ye FREE hai, koi billing nahi
 
 ### Step 2: GitHub pe push karo
 ```bash
@@ -36,7 +21,7 @@ git push -u origin main
 2. GitHub repo import karo
 3. **Environment Variables** mein add karo:
    ```
-   GEMINI_API_KEY = tumhara_key_yahan
+   GROQ_API_KEY = tumhara_key_yahan
    ```
 4. Deploy karo ✓
 
@@ -44,7 +29,7 @@ git push -u origin main
 ```bash
 npm install
 cp .env.example .env.local
-# .env.local mein GEMINI_API_KEY add karo
+# .env.local mein GROQ_API_KEY add karo
 npm run dev
 ```
 http://localhost:3000 open karo
@@ -58,7 +43,7 @@ jso-trust-agent/
 │   ├── page.js              # Main UI
 │   ├── layout.js
 │   ├── globals.css
-│   └── api/agent/route.js   # Gemini AI Agent Pipeline
+│   └── api/agent/route.js   # AI Agent Pipeline
 └── package.json
 ```
 
